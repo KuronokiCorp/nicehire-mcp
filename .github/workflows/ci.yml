@@ -1,0 +1,36 @@
+name: CI
+
+# Runs the connector's node:test suite on every push and PR to main.
+# This repo is PUBLIC, so branch protection requiring this check is free — see the branch
+# protection rule on main (require the "test" check + a PR). The check that protection requires
+# is the `test` job below; keep its name stable or update the protection rule to match.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # All proxy logic and the entire test suite live in the core `nicehire-mcp` package;
+      # the three persona wrappers (employer/mentor/talent) are thin re-export bins the core's
+      # tests already exercise (wrapper smoke test links the core in on the fly). So the one
+      # install + `npm test` here is the whole connector's test signal.
+      - name: Install core package
+        working-directory: nicehire-mcp
+        run: npm ci
+
+      - name: Run tests (node:test)
+        working-directory: nicehire-mcp
+        run: npm test
