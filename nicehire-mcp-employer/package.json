@@ -1,0 +1,33 @@
+{
+  "name": "nicehire-mcp-employer",
+  "version": "0.2.0",
+  "description": "Employer-persona launcher for the NiceHire MCP connector. Same proxy, same endpoint as nicehire-mcp; the tool set comes from your employer account's access token.",
+  "type": "module",
+  "bin": {
+    "nicehire-mcp-employer": "./cli.js"
+  },
+  "files": [
+    "cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "homepage": "https://www.nicehire.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://www.nicehire.ai"
+  },
+  "keywords": [
+    "mcp",
+    "jobs",
+    "nicehire",
+    "employer",
+    "model-context-protocol"
+  ],
+  "dependencies": {
+    "nicehire-mcp": "^0.2.0"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "nicehire-mcp-talent",
+  "version": "0.2.0",
+  "description": "Talent-persona launcher for the NiceHire MCP connector. Same proxy, same endpoint as nicehire-mcp; the tool set comes from your talent account's access token.",
+  "type": "module",
+  "bin": {
+    "nicehire-mcp-talent": "./cli.js"
+  },
+  "files": [
+    "cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "homepage": "https://www.nicehire.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://www.nicehire.ai"
+  },
+  "keywords": [
+    "mcp",
+    "jobs",
+    "nicehire",
+    "talent",
+    "model-context-protocol"
+  ],
+  "dependencies": {
+    "nicehire-mcp": "^0.2.0"
+  }
+}

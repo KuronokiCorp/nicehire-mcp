@@ -1,0 +1,41 @@
+{
+  "name": "nicehire-mcp",
+  "version": "0.2.0",
+  "description": "MCP connector for the NiceHire jobs platform. Runs a local stdio MCP server that proxies to the remote NiceHire MCP endpoint, forwarding your NiceHire personal access token.",
+  "type": "module",
+  "main": "./proxy.js",
+  "exports": {
+    ".": "./proxy.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "nicehire-mcp": "./cli.js"
+  },
+  "files": [
+    "cli.js",
+    "proxy.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "homepage": "https://www.nicehire.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://www.nicehire.ai"
+  },
+  "keywords": [
+    "mcp",
+    "jobs",
+    "nicehire",
+    "model-context-protocol"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0"
+  }
+}
