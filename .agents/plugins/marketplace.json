@@ -1,0 +1,12 @@
+{
+  "name": "nicehire",
+  "interface": { "displayName": "NiceHire" },
+  "plugins": [
+    {
+      "name": "nicehire",
+      "source": { "source": "local", "path": "./plugins/nicehire" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" },
+      "category": "Productivity"
+    }
+  ]
+}

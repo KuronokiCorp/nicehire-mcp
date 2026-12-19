@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nicehire": {
+      "url": "https://www.nicehire.ai/mcp",
+      "bearer_token_env_var": "NICEHIRE_MCP_TOKEN"
+    }
+  }
+}
