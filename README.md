@@ -4,9 +4,16 @@ Official read-only [Model Context Protocol](https://modelcontextprotocol.io) con
 **NiceHire**, a hiring platform. Connect an AI assistant (Claude Code, Claude Desktop, Codex CLI,
 Cursor) to search live job postings and access your own NiceHire data.
 
-This repository holds the **connector packages** — thin stdio↔HTTP proxies to the hosted MCP
-endpoint at `https://www.nicehire.ai/mcp`. They contain no business logic and no secrets; the
-server runs on the NiceHire platform.
+## Install a plugin
+
+Use the [NiceHire plugin setup guide](plugins/nicehire/README.md) to connect a personal token privately, install from this repository and try a hiring, job search or mentoring workflow.
+
+| Client | Add this marketplace | Install |
+| --- | --- | --- |
+| Codex CLI | `codex plugin marketplace add KuronokiCorp/nicehire-mcp` | `codex plugin add nicehire@nicehire` |
+| Claude Code | `claude plugin marketplace add KuronokiCorp/nicehire-mcp` | `claude plugin install nicehire@nicehire` |
+
+Both plugins use the hosted MCP endpoint at `https://www.nicehire.ai/mcp`. The standalone packages below are also available for MCP clients that need a stdio proxy.
 
 ## Packages
 
@@ -19,20 +26,9 @@ server runs on the NiceHire platform.
 
 All are v0.2.0, MIT-licensed, and depend only on `@modelcontextprotocol/sdk`.
 
-## Install (Claude Code)
+## Standalone setup
 
-```bash
-claude mcp add nicehire --env NICEHIRE_MCP_TOKEN=YOUR_TOKEN -- npx -y nicehire-mcp
-```
-
-Or connect to the remote endpoint directly:
-
-```bash
-claude mcp add --transport http nicehire https://www.nicehire.ai/mcp
-```
-
-Get a personal access token from the NiceHire dashboard (Settings → MCP access). Full setup
-docs for every client: **https://www.nicehire.ai/mcp/docs**
+If you use a standalone client, follow the [connector guide](nicehire-mcp/README.md) or the [NiceHire MCP documentation](https://www.nicehire.ai/mcp/docs). Keep personal access tokens out of chat and command arguments.
 
 ## Tools
 

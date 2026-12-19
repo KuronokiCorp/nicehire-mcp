@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "nicehire": {
+      "type": "http",
+      "url": "https://www.nicehire.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${NICEHIRE_MCP_TOKEN}"
+      }
+    }
+  }
+}

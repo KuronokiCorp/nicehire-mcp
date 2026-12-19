@@ -1,0 +1,12 @@
+{
+  "name": "nicehire",
+  "owner": { "name": "Vectech Limited" },
+  "metadata": { "description": "Connect NiceHire hiring, job search and mentoring workflows to Claude Code." },
+  "plugins": [
+    {
+      "name": "nicehire",
+      "source": "./plugins/nicehire",
+      "description": "Explore jobs, review hiring activity and check mentoring schedules with NiceHire."
+    }
+  ]
+}

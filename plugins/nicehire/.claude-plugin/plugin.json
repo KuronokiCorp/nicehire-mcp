@@ -1,0 +1,18 @@
+{
+  "name": "nicehire",
+  "version": "1.0.0",
+  "description": "Use your NiceHire account to explore jobs, review hiring activity and check mentoring schedules.",
+  "author": {
+    "name": "Vectech Limited",
+    "url": "https://www.nicehire.ai"
+  },
+  "homepage": "https://www.nicehire.ai/mcp/docs",
+  "repository": "https://github.com/KuronokiCorp/nicehire-mcp",
+  "license": "MIT",
+  "keywords": [
+    "hiring",
+    "jobs",
+    "mentoring",
+    "nicehire"
+  ]
+}
