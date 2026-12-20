@@ -1,7 +1,7 @@
 {
   "name": "nicehire",
-  "version": "1.0.0",
-  "description": "Use your NiceHire account to explore jobs, review hiring activity and check mentoring schedules.",
+  "version": "1.1.0",
+  "description": "Find jobs, review hiring activity and check mentoring schedules. Employers can prepare pipeline changes for human review.",
   "author": {
     "name": "Vectech Limited",
     "url": "https://www.nicehire.ai"

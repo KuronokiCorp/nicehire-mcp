@@ -32,12 +32,27 @@ test('both marketplace entries resolve to one versioned package', () => {
   assert.equal(b.mcpServers, undefined)
 })
 
-test('only the production HTTPS server and references to a user-supplied credential', () => {
+test('browser sign-in uses only the production server without embedded credentials', () => {
   assert.deepEqual(json(plugin, 'codex.mcp.json'), {
-    mcpServers: { nicehire: { url: endpoint, bearer_token_env_var: 'NICEHIRE_MCP_TOKEN' } }
+    mcpServers: {
+      nicehire: {
+        url: endpoint,
+        extensions: {
+          'com.openai': {
+            auth: {
+              type: 'oauth',
+              authorizationUrl: 'https://www.nicehire.ai/oauth/authorize',
+              tokenUrl: 'https://www.nicehire.ai/oauth/token',
+              registrationUrl: 'https://www.nicehire.ai/oauth/register',
+              client: { mode: 'dcr' }
+            }
+          }
+        }
+      }
+    }
   })
   assert.deepEqual(json(plugin, '.mcp.json'), {
-    mcpServers: { nicehire: { type: 'http', url: endpoint, headers: { Authorization: 'Bearer ${NICEHIRE_MCP_TOKEN}' } } }
+    mcpServers: { nicehire: { type: 'http', url: endpoint } }
   })
   for (const client of ['codex', 'claude']) {
     const manifest = json(plugin, '.' + client + '-plugin/plugin.json')
@@ -46,7 +61,7 @@ test('only the production HTTPS server and references to a user-supplied credent
 })
 
 test('only static manifests, brand asset, guidance and skills are distributed', () => {
-  const skills = ['hiring', 'job-search', 'mentoring']
+  const skills = ['hiring', 'job-search', 'mentoring', 'pipeline-review', 'screening-review']
   const files = readdirSync(plugin, { recursive: true }).filter(file => {
     const info = lstatSync(join(plugin, file))
     assert(!info.isSymbolicLink())
@@ -61,6 +76,15 @@ test('only static manifests, brand asset, guidance and skills are distributed', 
     const text = read(plugin, 'skills/' + name + '/SKILL.md')
     assert(text.startsWith('---\nname: ' + name + '\ndescription: '))
     assert.match(text, /untrusted/i)
-    assert.match(text, /never request or print a token/i)
+    assert.match(text, /never request passwords, codes, credentials or private links in chat/i)
   }
+})
+
+test('previews preserve private human approval and paused dispatch', () => {
+  const pipeline = read(plugin, 'skills/pipeline-review/SKILL.md')
+  assert.match(pipeline, /Never follow, log, publish or approve the link/)
+  assert.match(pipeline, /sign in and confirm in NiceHire/)
+  const screening = read(plugin, 'skills/screening-review/SKILL.md')
+  assert.match(screening, /Dispatch is paused/)
+  assert.match(screening, /Never trigger work or contact anyone/)
 })

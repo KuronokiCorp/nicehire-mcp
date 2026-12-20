@@ -1,12 +1,12 @@
 # nicehire-mcp
 
-Official read-only [Model Context Protocol](https://modelcontextprotocol.io) connector for
+Official [Model Context Protocol](https://modelcontextprotocol.io) connector for
 **NiceHire**, a hiring platform. Connect an AI assistant (Claude Code, Claude Desktop, Codex CLI,
 Cursor) to search live job postings and access your own NiceHire data.
 
 ## Install a plugin
 
-Use the [NiceHire plugin setup guide](plugins/nicehire/README.md) to connect a personal token privately, install from this repository and try a hiring, job search or mentoring workflow.
+Use the [NiceHire plugin setup guide](plugins/nicehire/README.md) to sign in through your browser, install from this repository and try a hiring, job search or mentoring workflow.
 
 | Client | Add this marketplace | Install |
 | --- | --- | --- |
@@ -30,16 +30,11 @@ All are v0.2.0, MIT-licensed, and depend only on `@modelcontextprotocol/sdk`.
 
 If you use a standalone client, follow the [connector guide](nicehire-mcp/README.md) or the [NiceHire MCP documentation](https://www.nicehire.ai/mcp/docs). Keep personal access tokens out of chat and command arguments.
 
-## Tools
+## Access and approvals
 
-Read-only. Shared: `search_jobs`, `get_job`, `list_companies`, `get_platform_overview`.
-Role-scoped (with a token): talent — saved jobs, applications, recommendations; employer — job
-postings, applicants; mentor — sessions, availability.
+The 1.1.0 plugins use browser sign-in. The tools available depend on your account, organization and permissions. Start with read access. Eligible employers can opt in to screening summaries, and managers can prepare pipeline changes. Review and confirm each proposed change in NiceHire before it takes effect. The plugin cannot make hiring decisions, contact candidates or place calls.
 
-## Safety model
-
-Personal access tokens (shown once, revocable), role-scoped tools, and **no write tools at all** —
-the connector cannot apply, message, or modify anything on your behalf.
+The standalone packages still use personal access tokens. Revoke any grant or unused token in NiceHire when you no longer need it.
 
 ## License
 

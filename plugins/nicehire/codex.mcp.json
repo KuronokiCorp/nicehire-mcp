@@ -2,7 +2,19 @@
   "mcpServers": {
     "nicehire": {
       "url": "https://www.nicehire.ai/mcp",
-      "bearer_token_env_var": "NICEHIRE_MCP_TOKEN"
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://www.nicehire.ai/oauth/authorize",
+            "tokenUrl": "https://www.nicehire.ai/oauth/token",
+            "registrationUrl": "https://www.nicehire.ai/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }
