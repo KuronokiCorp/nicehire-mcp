@@ -1,18 +1,24 @@
 {
   "name": "nicehire",
-  "version": "1.0.0",
-  "description": "Use your NiceHire account to explore jobs, review hiring activity and check mentoring schedules.",
-  "author": { "name": "Vectech Limited", "url": "https://www.nicehire.ai" },
+  "version": "1.1.0",
+  "description": "Find jobs, review hiring activity and check mentoring schedules. Employers can prepare pipeline changes for human review.",
+  "author": {
+    "name": "Vectech Limited",
+    "url": "https://www.nicehire.ai"
+  },
   "homepage": "https://www.nicehire.ai/mcp/docs",
   "repository": "https://github.com/KuronokiCorp/nicehire-mcp",
   "license": "MIT",
-  "keywords": ["hiring", "jobs", "mentoring", "nicehire"],
-  "skills": "./skills/",
-  "mcpServers": "./codex.mcp.json",
+  "keywords": [
+    "hiring",
+    "jobs",
+    "mentoring",
+    "nicehire"
+  ],
   "interface": {
     "displayName": "NiceHire",
-    "shortDescription": "Review hiring, find jobs and check mentoring sessions",
-    "longDescription": "Ask about your own job postings and applicants, find jobs matching your interests, or review your mentoring schedule. Requires a NiceHire access token. Available tools depend on your account.",
+    "shortDescription": "Jobs, hiring and mentoring",
+    "longDescription": "Search jobs, review applications and view mentoring schedules with a connected NiceHire account. Authorized employers can check hiring activity and screening summaries. Managers can prepare pipeline changes for separate approval in NiceHire. The plugin cannot make hiring decisions, contact candidates or place calls. Access depends on your role and the permissions you grant.",
     "developerName": "Vectech Limited",
     "category": "Productivity",
     "websiteURL": "https://www.nicehire.ai",
@@ -22,9 +28,19 @@
     "composerIcon": "./assets/mark.svg",
     "brandColor": "#101010",
     "defaultPrompt": [
-      "Show my job postings and summarize hiring activity.",
-      "Find jobs matching my experience and location.",
-      "What mentoring sessions do I have coming up?"
+      "Find engineering jobs in Hong Kong.",
+      "Show my open jobs and summarize applicant counts.",
+      "Show my mentoring sessions this week."
+    ],
+    "supportURL": "https://www.nicehire.ai/contact",
+    "capabilities": [
+      "Search jobs",
+      "Review hiring activity",
+      "Preview pipeline changes",
+      "Check screening status",
+      "View mentoring schedules"
     ]
-  }
+  },
+  "skills": "./skills/",
+  "mcpServers": "./codex.mcp.json"
 }
